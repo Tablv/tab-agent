@@ -5,10 +5,13 @@
   "type": "module",
   "scripts": {
     "start": "node agent.mjs",
-    "structured": "node structured-output.mjs"
+    "structured": "node structured-output.mjs",
+    "mcp": "node mcp-agent.mjs"
   },
   "dependencies": {
     "@ai-sdk/deepseek": "^3.0.0",
+    "@ai-sdk/mcp": "^2.0.121",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "ai": "^7.0.0",
     "zod": "^4.0.0"
   }

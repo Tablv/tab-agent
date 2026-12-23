@@ -20,4 +20,12 @@ node --env-file=../step1-minimal-harness/.env agent.mjs
 
 # 2B: Agent + 结构化 JSON 输出（直接拿到强类型对象，适合入库/接口返回）
 node --env-file=../step1-minimal-harness/.env structured-output.mjs
+
+# 2C: MCP 协议演示（Agent 进程通过标准 stdio JSON-RPC 动态发现并调用独立的 mcp-server.mjs）
+node --env-file=../step1-minimal-harness/.env mcp-agent.mjs
 ```
+
+### 关于 2C（MCP）
+- `mcp-server.mjs`：标准 MCP Server，通过 `StdioServerTransport` 暴露 `list_files` 和 `read_file`，与任何模型或 Agent 框架完全解耦（后续 Java Spring AI 也可以零改造直接连它）。
+- `mcp-agent.mjs`：不包含任何 `fs` 或本地工具代码，启动后通过 `mcpClient.tools()` 动态拉取工具清单并交给 `ToolLoopAgent`。
+
