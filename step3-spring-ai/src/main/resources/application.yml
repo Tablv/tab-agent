@@ -1,0 +1,30 @@
+spring:
+  main:
+    web-application-type: none
+    banner-mode: off
+  ai:
+    deepseek:
+      api-key: ${DEEPSEEK_API_KEY}
+      chat:
+        options:
+          model: ${LLM_MODEL:deepseek-chat}
+    mcp:
+      client:
+        enabled: true
+        name: spring-ai-tab-agent
+        version: 1.0.0
+        request-timeout: 30s
+        type: SYNC
+        stdio:
+          connections:
+            # 跨语言演示：Spring AI (Java) 直接通过标准 MCP 协议拉起 Step 2 用 Node.js 写的 MCP Server！
+            sandbox-docs:
+              command: node
+              args:
+                - ../step2-vercel-ai-sdk/mcp-server.mjs
+
+logging:
+  level:
+    root: WARN
+    com.tablv: INFO
+    io.modelcontextprotocol: WARN
