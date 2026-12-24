@@ -3,4 +3,5 @@
 node_modules/
 target/
 .idea/
+step4-rag-agent/data/
 .DS_Store
