@@ -1,0 +1,14 @@
+{
+  "name": "step5-langgraph-workflow",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node workflow.mjs"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.5.0",
+    "@langchain/deepseek": "^1.1.0",
+    "@langchain/langgraph": "^1.8.0"
+  }
+}

@@ -4,4 +4,5 @@ node_modules/
 target/
 .idea/
 step4-rag-agent/data/
+step5-langgraph-workflow/data/
 .DS_Store
